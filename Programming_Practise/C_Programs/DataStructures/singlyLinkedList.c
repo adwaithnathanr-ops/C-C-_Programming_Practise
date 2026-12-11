@@ -126,7 +126,12 @@ int main()
 				 printf("\n---------------------------------------------------------------------------\n");
 				 break; 
 
-			case 2 : printf("enter the value : ");
+			case 2 : if (head == NULL)
+				 {
+					 printf("\nLinkedlist is empty\n");
+					 break;
+				 }
+				 printf("enter the value : ");
 				 scanf("%d", &val);
 				 printf("position of insertion : ");
 				 scanf("%d", &pos);
@@ -136,7 +141,12 @@ int main()
 				 printf("\n-----------------------------------------------------------------------------\n");
 				 break;
 
-			case 3 : printf("enter the value to be deleted : ");
+			case 3 : if (head == NULL)
+				 {
+					printf("\nLinkedlist is empty\n");
+					break;
+				 }
+				 printf("enter the value to be deleted : ");
 				 scanf("%d",&val);
 				 if ( delete(&head,val) == 1 ) printf("deletion success\n");
 				 else printf("deletion failed\n");
@@ -144,11 +154,21 @@ int main()
 				 break;
 
 			case 4 : printf("\n----------------------------Display LinkedList------------------------------\n");
+				 if (head == NULL)
+				 {
+					 printf("\nLinkedlist is empty\n");
+					 break;
+				 }
 				 display(head);
 				 printf("\n----------------------------------------------------------------------------\n");
 				 break;
 			
 			case 5 : printf("\n----------------------------Reverse LinkedList------------------------------\n");
+				 if (head == NULL)
+				 {
+					 printf("\nLinkedlist is empty\n");
+					 break;
+				 }
 				 reverse(&head);
 				 printf("\n----------------------------------------------------------------------------\n");
 				 break;

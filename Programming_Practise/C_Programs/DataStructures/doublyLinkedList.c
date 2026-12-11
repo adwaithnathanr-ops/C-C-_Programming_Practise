@@ -164,7 +164,12 @@ int main()
 				 printf("\n-------------------------------------------------------------\n");
 				 break;
 
-			case 2 : printf("enter value : ");
+			case 2 : if (head == NULL)
+				 {
+					 printf("\nList is empty\n");
+					 break;
+				 }
+				 printf("enter value : ");
 				 scanf("%d", &val);
 				 printf("enter pos : ");
 				 scanf("%d", &pos);
@@ -173,21 +178,36 @@ int main()
 				 printf("\n-------------------------------------------------------------\n");
 				 break;
 
-			case 3 : printf("enter the value to be deleted : ");
+			case 3 : if (head == NULL)
+				 {
+					 printf("\nList is empty\n");
+					 break;
+				 }
+				 printf("enter the value to be deleted : ");
 				 scanf("%d", &val);
 				 if (delete(&head, &back, val) == 1) printf("\nDeletion success\n");
 				 else printf("\nDeletion failed\n");
 				 printf("\n-------------------------------------------------------------\n");
 				 break;
 
-			case 4 : printf("\ndisplay from head : 0 , display from back : 1 \n");
+			case 4 : if (head == NULL)
+				 {
+					 printf("\nList is empty\n");
+					 break;
+				 }
+				 printf("\ndisplay from head : 0 , display from back : 1 \n");
 			         printf("\nEnter your choice : ");
 				 scanf("%d", &choice);	 
 				 display(head, back, choice);
 				 printf("\n-------------------------------------------------------------\n");
 				 break;
 			 		 
-			case 5 : reverse(&head,&back);
+			case 5 : if (head == NULL)
+				 {
+					 printf("\nList is empty\n");
+					 break;
+				 }
+				 reverse(&head,&back);
 				 printf("\nReversed\n");
 				 printf("\n-------------------------------------------------------------\n");
 				 break;
